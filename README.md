@@ -21,6 +21,11 @@ The operational data used to calibrate and validate the model were derived from 
 2. Open the project (`.alp`) file in AnyLogic and run it. In the graphical editor, each component of the model is represented as a **block**.
 3. The main process logic resides in the **`Main`** agent, which hosts the source, the process blocks (Queue, Seize, MoveTo, etc.), the agents, and the control logic.
 4. **All agents of the model are contained within this `.alp` file.** Each agent (aircraft agent, ground manager agent, GSE agent, and task agent) can be opened by clicking on it, where its **statechart** (states and transitions) and its associated **parameters and variables** can be inspected.
+5. When the model runs, the **Model Overview** offers several views for observing the simulation:
+   - **2D** and **3D** — the running airport environment, showing aircraft and GSE agents being animated on the stands and along the movement paths;
+   - **Logic** — the control logic (process blocks, queues, seizes, and the ground handling workflow);
+   - **Charts** — the KPI analysis (departure delay, turnaround time, punctuality rate, etc.).
+6. The specific results of each simulation experiment are recorded in **`results.xlsx`** for convenient inspection and follow-up analysis.
 
 ---
 
@@ -30,7 +35,7 @@ Several global settings determine which experiment is being reproduced.
 
 ### 2.1 Flight schedule (Source block)
 
-In `Main`, the **`Source`** block generates the aircraft according to the flight schedule. Switch the arrival-time input of the Source block according to the experiment:
+In `Main`, the **`Source`** block generates the aircraft. The flight schedule is **loaded from the model database**, from which the aircraft agents are created. Switch the arrival-time input of the Source block according to the experiment:
 
 | Source input | Experiments |
 |---|---|
@@ -71,7 +76,7 @@ Two GSE service rules are implemented, both configured in the **control logic mo
 
 ## 3. Experiments
 
-The six experiments follow Section 5 of the paper and are numbered accordingly.
+The six experiments follow Section 5 of the paper and are numbered accordingly. The results of each run are written to **`results.xlsx`**.
 
 ### Experiment 1 — Strategic GSE Fleet-Size Optimization
 
@@ -108,7 +113,7 @@ The comparison is run **twice**—once under **FIFO** and once under the **prior
 
 ### Experiment 4 — Monte Carlo Statistical Assessment
 
-Run the **simulation experiment** with the settings of Section 5.3.2:
+Run the **Monte Carlo experiment** with the settings of Section 5.3.2:
 
 1. Random sampling of variables
 2. 1000 iterations, each with **10 replications**
@@ -127,7 +132,7 @@ Run the **simulation experiment** with the settings of Section 5.3.3:
 2. Start at **AIBT** of each aircraft
 3. **FIFO** rule
 4. `on SOBT` flag = **false**
-5. Run the simulation under the **basic** configuration, **pause it at 12:00**, then **increase the GSE fleet size** (switch to Strategy 1), and **resume**. The model continues from the synchronized state under the new configuration.
+5. Run the simulation under the **basic** configuration, **pause it at 12:00**, then **increase the GSE fleet size** (switch to Strategy 1) — the fleet size is changed in the **Logic** view of the Model Overview — and **resume**. The model continues from the synchronized state under the new configuration.
 
 ### Experiment 6 — Feedback Re-Optimization
 
@@ -167,8 +172,10 @@ Each strategy is realized by modifying the **control logic module** while leavin
 ## 5. Notes
 
 - **All agents are contained in the `.alp` file**; click on any agent to view its statechart, parameters, and variables (see Section 1).
+- The **flight schedule is loaded from the model database** via the `Source` block (see Section 2.1).
 - The **flight priority value** of each aircraft is defined in the flight schedule and is used both as the queue **agent priority** and the Seize **Task priority** under the priority-based rule.
 - All `sample...Time` functions are located in the **control logic module**; switching between sampled and mean values, or setting a variable to zero for a strategy, is done there.
+- The results of each experiment are recorded in **`results.xlsx`**; the **Model Overview** (2D, 3D, Logic, Charts) allows the running environment, the control logic, and the KPI analysis to be observed (see Section 1).
 - Because the raw operational data are restricted, only the **one-day flight schedule** is provided; the validation dataset is **not** included.
 
 ---
